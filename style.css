@@ -1,0 +1,122 @@
+body{
+margin:0;
+font-family:Arial;
+background:black;
+color:white;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+/* GALAXY STARS */
+
+.stars{
+position:absolute;
+width:100%;
+height:100%;
+background:url("https://i.imgur.com/YKY28eT.png");
+animation:move 60s linear infinite;
+}
+
+@keyframes move{
+from{background-position:0 0;}
+to{background-position:1000px 1000px;}
+}
+
+/* CARD */
+
+.card{
+text-align:center;
+background:rgba(255,255,255,0.1);
+padding:40px;
+border-radius:20px;
+width:420px;
+backdrop-filter:blur(10px);
+}
+
+/* BUTTON */
+
+button{
+padding:12px 25px;
+margin:8px;
+border:none;
+border-radius:25px;
+background:#ff4d6d;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* HEART GALLERY */
+
+.gallery img{
+width:120px;
+height:120px;
+object-fit:cover;
+margin:10px;
+border-radius:20px;
+transition:0.4s;
+}
+/* SPARKLES */
+.sparkle{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  opacity:0.8;
+  animation:sparkleMove 6s linear infinite;
+}
+
+@keyframes sparkleMove{
+  0%{ transform: translateY(100vh) scale(1); opacity:0.8; }
+  100%{ transform: translateY(-10vh) scale(0.5); opacity:0; }
+}
+.gallery img:hover{
+transform:scale(1.2);
+}
+
+/* FLOATING HEARTS */
+.heart{
+  position:absolute;
+  color:#ff4d88;
+  font-size:20px;
+  animation:float 7s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes float{
+  0% { transform:translateY(100vh) rotate(0deg); opacity:1; }
+  100% { transform:translateY(-10vh) rotate(360deg); opacity:0; }
+}
+
+/* SAKURA PETALS */
+.petal{
+  position:absolute;
+  width:15px;
+  height:15px;
+  background:#ff9ac1;
+  border-radius:50% 50% 50% 0;
+  opacity:0.7;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  0% { transform:translateY(-10vh) rotate(0deg); }
+  100% { transform:translateY(110vh) rotate(360deg); }
+}
+
+.card{
+  animation: floatCard 4s ease-in-out infinite;
+}
+
+@keyframes floatCard{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-15px); }
+}

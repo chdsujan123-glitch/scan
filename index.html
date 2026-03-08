@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sweetuuu ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd1dc,#ffe4ec,#fff0f5);
+overflow:hidden;
+}
+
+/* LOVE CARD */
+
+.card{
+text-align:center;
+padding:60px;
+width:480px;
+border-radius:30px;
+background:rgba(255,255,255,0.35);
+backdrop-filter:blur(15px);
+box-shadow:0 20px 60px rgba(0,0,0,0.2);
+animation:fade 2s ease;
+position:relative;
+}
+
+/* HEART PULSE AROUND CARD */
+
+.card::before{
+content:"";
+position:absolute;
+inset:-5px;
+border-radius:35px;
+background:linear-gradient(45deg,#ff7eb3,#ff4d88);
+z-index:-1;
+animation:pulse 3s infinite;
+}
+
+@keyframes pulse{
+0%{opacity:0.6}
+50%{opacity:1}
+100%{opacity:0.6}
+}
+
+/* TITLE */
+
+h1{
+font-size:38px;
+color:#ff2f72;
+margin-bottom:15px;
+animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat{
+
+0%{transform:scale(1)}
+25%{transform:scale(1.08)}
+40%{transform:scale(1)}
+60%{transform:scale(1.08)}
+100%{transform:scale(1)}
+
+}
+
+/* TEXT */
+
+p{
+font-size:18px;
+color:#444;
+margin-bottom:10px;
+}
+
+/* BUTTON AREA */
+
+.buttons{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+margin-top:25px;
+}
+
+/* BUTTON STYLE */
+
+button{
+padding:13px 32px;
+border:none;
+border-radius:40px;
+background:linear-gradient(45deg,#ff5fa2,#ff2f72);
+color:white;
+font-size:15px;
+cursor:pointer;
+transition:0.35s;
+box-shadow:0 5px 15px rgba(255,100,150,0.4);
+}
+
+button:hover{
+transform:translateY(-4px) scale(1.1);
+box-shadow:0 12px 30px rgba(255,50,120,0.6);
+}
+
+/* FLOATING HEARTS */
+
+.heart{
+position:absolute;
+color:#ff4d88;
+font-size:20px;
+animation:float 7s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+/* SAKURA PETALS */
+
+.petal{
+position:absolute;
+width:15px;
+height:15px;
+background:#ff9ac1;
+border-radius:50% 50% 50% 0;
+opacity:0.8;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-10vh) rotate(0deg);
+}
+
+100%{
+transform:translateY(110vh) rotate(360deg);
+}
+
+}
+
+/* FADE */
+
+@keyframes fade{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Happy 1st Anniversary ❤️</h1>
+
+<p>
+Meri <b>Sweetuuu</b>,  
+Even though we are far apart,  
+my heart always beats for you.
+i loveeeeeeee youuuuuuuuuuu the most meri mayaaaaa...... 💗
+</p>
+
+<p>💞 Days Together: <span id="days"></span></p>
+
+<div class="buttons">
+
+<a href="memories.html"><button>Our Memories 📸</button></a>
+
+<a href="letter.html"><button>Love Letter 💌</button></a>
+
+<a href="forever.html"><button>Forever With Me 💍</button></a>
+
+</div>
+
+</div>
+
+<script>
+
+/* LOVE DAY COUNTER */
+
+const start = new Date("2025-03-08");
+
+const today = new Date();
+
+const diff = Math.floor((today-start)/(1000*60*60*24));
+
+document.getElementById("days").innerHTML = diff;
+
+/* HEARTS */
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},7000);
+
+}
+
+setInterval(createHeart,800);
+
+/* SAKURA PETALS */
+
+function createPetal(){
+
+const petal=document.createElement("div");
+
+petal.classList.add("petal");
+
+petal.style.left=Math.random()*100+"vw";
+
+petal.style.animationDuration=(Math.random()*5+5)+"s";
+
+document.body.appendChild(petal);
+
+setTimeout(()=>{petal.remove()},10000);
+
+}
+
+setInterval(createPetal,350);
+
+</script>
+
+</body>
+</html>
